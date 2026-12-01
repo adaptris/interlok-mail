@@ -88,8 +88,11 @@ def propertyTemplate(dir, filename) {
   return filename
 }
 
-sourceCompatibility = JavaVersion.VERSION_17
-targetCompatibility = JavaVersion.VERSION_17
+sourceCompatibility = JavaVersion.VERSION_21
+targetCompatibility = JavaVersion.VERSION_21
+tasks.withType(JavaCompile).configureEach {
+  options.release = 21
+}
 group   = 'com.adaptris'
 version = releaseVersion
 def versionDir = "$buildDir/version"
@@ -298,17 +301,17 @@ jacocoTestReport {
 }
 
 task javadocJar(type: Jar, dependsOn: javadoc) {
-  classifier = 'javadoc'
+  archiveClassifier = 'javadoc'
   from javadoc.destinationDir
 }
 
 task examplesJar(type: Jar, dependsOn: test) {
-  classifier = 'examples'
+  archiveClassifier = 'examples'
   from new File(buildDir, '/examples')
 }
 
 task sourcesJar(type: Jar, dependsOn: classes) {
-    classifier = 'sources'
+    archiveClassifier = 'sources'
     from sourceSets.main.allSource
 }
 
@@ -358,9 +361,9 @@ publishing {
     mavenJava(MavenPublication) {
       from components.java
 
-      artifact javadocJar { classifier "javadoc" }
-      artifact examplesJar { classifier "examples" }
-      artifact sourcesJar { classifier "sources" }
+      artifact javadocJar
+      artifact examplesJar
+      artifact sourcesJar
 
       pom.withXml {
         asNode().appendNode("name", componentName)
@@ -395,7 +398,7 @@ task lgtmCompile(type: JavaCompile, dependsOn: delombok) {
   description 'Compile for lgtm'
 
   source = sourceSets.main.extensions.delombokTask
-  destinationDirectory= sourceSets.main.java.classesDirectory
+  destinationDirectory = layout.buildDirectory.dir("classes/java/lgtm")
   classpath = project.sourceSets.main.compileClasspath
 }
 
@@ -438,7 +441,7 @@ spotbugsMain {
 }
 
 dependencyCheck  {
-  suppressionFiles= [ "https://raw.githubusercontent.com/adaptris/interlok/develop/gradle/owasp-exclude.xml" ]
+  suppressionFiles= [ "https://raw.githubusercontent.com/adaptris/interlok/develop/gradle/owasp-exclude.xml", "$rootDir/gradle/owasp-exclude.xml" ]
   scanConfigurations = [ "api", "compileClasspath", "runtimeClasspath" ]
   formats = [ "HTML", "JUNIT" ]
   junitFailOnCVSS = 7.0
