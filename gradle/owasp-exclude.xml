@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+  <suppress>
+    <notes><![CDATA[
+      CVE-2026-95533: Recursive JSON input can cause a StackOverflowError in jetty-util-ajax.
+      Jetty 10.0.26 is the latest 10.x release on Maven Central and remains affected.
+      The fix requires a Jetty major upgrade, deferred to dependency modernization.
+      This suppression does not remediate the denial-of-service risk.
+      https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/95xxx/CVE-2026-95533.json
+    ]]></notes>
+    <packageUrl>pkg:maven/org.eclipse.jetty/jetty-util-ajax@10.0.26</packageUrl>
+    <vulnerabilityName>CVE-2026-95533</vulnerabilityName>
+  </suppress>
+</suppressions>
